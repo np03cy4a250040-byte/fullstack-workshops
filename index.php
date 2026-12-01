@@ -1,3 +1,44 @@
+<?php
+  require_once 'functions.php';
+  require_once 'functions.php';
+
+    $featuredCourses = [
+    [
+      "title"       => "HTML Basics",
+      "description" => "Learn how to build web pages.",
+      "image"       => "images/html.svg",
+      "alt"         => "Angle brackets and a slash representing HTML code",
+      "category"    => ["Level" => "Beginner", "Length" => "4 weeks"]
+    ],
+    [
+      "title"       => "Introduction to CSS",
+      "description" => "Add colors, fonts, and layouts.",
+      "image"       => "images/css.svg",
+      "alt"         => "Colourful circle, square and triangle representing CSS design",
+      "category"    => ["Level" => "Beginner", "Length" => "5 weeks"]
+    ],
+    [
+      "title"       => "Beginner JavaScript", 
+      "description" => "Make your pages interactive.",
+      "image"       => "images/js.svg",
+      "alt"         => "Curly braces around a dot representing JavaScript",
+      "category"    => ["Level" => "Beginner", "Length" => "6 weeks"]
+    ],
+    [
+      "title"       => "PHP for the Web",
+      "description" => "Build dynamic pages with arrays and functions.",
+      "image"       => "images/php.svg",
+      "alt"         => "A blue oval with the letters PHP",
+      "category"    => ["Level" => "Intermediate", "Length" => "8 weeks"]
+    ]
+  ];
+
+  // Task 3 + 4: results come from the functions
+  $beginnerCourses = getCoursesByLevel($featuredCourses, "Beginner");
+  $courseSummaries = getCourseSummaries($featuredCourses);
+  $totalWeeks      = getTotalWeeks($featuredCourses);
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,9 +49,8 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-  <header class="site-header">
-    <div class="brand">
+      <header class="site-header">
+    <div>
       <h1><a href="#home">ZeNX-<span>Learning</span></a></h1>
       <p class="tagline">It's now or never.</p>
     </div>
@@ -44,48 +84,44 @@
         <h2>Popular Courses</h2>
 
         <div class="course-grid">
+          <?php foreach ($featuredCourses as $course): ?>
           <article class="course-card">
-            <svg class="card-art" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="c1">
-              <title id="c1">Angle brackets and a slash representing HTML code</title>
-              <rect width="400" height="200" fill="#FFE1D6"/>
-              <path d="M150 60l-50 40 50 40M250 60l50 40-50 40M215 50l-30 100" stroke="#FF7A59" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
+            <img class="card-art" src="<?= $course['image'] ?>" alt="<?= $course['alt'] ?>">
             <div class="course-body">
-              <h3>HTML Basics</h3>
-              <p>Learn how to build web pages.</p>
+              <h3><?= $course["title"] ?></h3>
+              <p><?= $course["description"] ?></p>
+              <span class="level"><?= $course["category"]["Level"] ?></span>
               <a href="#" class="btn">Start course</a>
             </div>
           </article>
-
-          <article class="course-card">
-            <svg class="card-art" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="c2">
-              <title id="c2">Colourful circle, square and triangle representing CSS design</title>
-              <rect width="400" height="200" fill="#CFF7E6"/>
-              <circle cx="130" cy="100" r="50" fill="#1FD6A5"/>
-              <rect x="190" y="55" width="90" height="90" fill="#1C2B7A"/>
-              <path d="M270 150l40-85 40 85z" fill="#FF7A59"/>
-            </svg>
-            <div class="course-body">
-              <h3>Introduction to CSS</h3>
-              <p>Add colors, fonts, and layouts.</p>
-              <a href="#" class="btn">Start course</a>
-            </div>
-          </article>
-
-          <article class="course-card">
-            <svg class="card-art" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="c3">
-              <title id="c3">Curly braces around a dot representing JavaScript</title>
-              <rect width="400" height="200" fill="#DCE4FF"/>
-              <path d="M160 50c-25 0-25 15-25 30s-10 20-25 20c15 0 25 5 25 20s0 30 25 30M240 50c25 0 25 15 25 30s10 20 25 20c-15 0-25 5-25 20s0 30-25 30" stroke="#4F6BFF" stroke-width="12" fill="none" stroke-linecap="round"/>
-              <circle cx="200" cy="100" r="14" fill="#FF7A59"/>
-            </svg>
-            <div class="course-body">
-              <h3>Beginner JavaScript</h3>
-              <p>Make your pages interactive.</p>
-              <a href="#" class="btn">Start course</a>
-            </div>
-          </article>
+          <?php endforeach; ?>
         </div>
+
+        <h2 class="sub-heading">Beginner Courses</h2>
+
+        <div class="course-grid">
+          <?php foreach ($beginnerCourses as $course): ?>
+          <article class="course-card">
+            <img class="card-art" src="<?= $course['image'] ?>" alt="<?= $course['alt'] ?>">
+            <div class="course-body">
+              <h3><?= $course["title"] ?></h3>
+              <p><?= $course["description"] ?></p>
+              <span class="level"><?= $course["category"]["Level"] ?></span>
+              <a href="#" class="btn">Start course</a>
+            </div>
+          </article>
+          <?php endforeach; ?>
+        </div>
+
+        <h2 class="sub-heading">Course at a glance</h2>
+
+        <ul>
+          <?php foreach ($courseSummaries as $summary): ?>
+            <li><?= $summary ?></li>
+          <?php endforeach; ?>
+        </ul>
+
+        <p><strong>Total study time: <?= formatDuration($totalWeeks) ?></strong></p>
       </section>
 
       <section id="tutorials">
@@ -138,7 +174,7 @@
     <aside>
       <h2>Quick Info</h2>
 
-      <div class="info-card tips">
+      <div class="info-card">
         <h3>Study Tips</h3>
         <ul class="check-list">
           <li>Believe in yourself and your goals.</li>

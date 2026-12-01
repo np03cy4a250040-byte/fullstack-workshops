@@ -36,12 +36,12 @@ a {
   color: var(--primary);
 }
 
-img, video, svg {
+img, video {
   max-width: 100%;
   display: block;
 }
 
-/* ---------- Header and navigation (Flexbox) ---------- */
+/*  Header and navigation (Flexbox)  */
 .site-header {
   display: flex;
   flex-wrap: wrap;                 /* wrap on small screens */
@@ -100,7 +100,7 @@ nav a:hover {
   color: var(--ink);
 }
 
-/* ---------- Page layout (Grid: sidebar left, content right) ---------- */
+/* Page layout (Grid: sidebar left, content right)  */
 .page {
   display: grid;
   grid-template-columns: 280px 1fr;
@@ -123,7 +123,7 @@ main section:last-child {
   margin-bottom: 0;
 }
 
-/* ---------- Figure ---------- */
+/*  Figure  */
 figure {
   margin: 16px 0 0;
 }
@@ -142,7 +142,7 @@ figcaption {
   margin-top: 8px;
 }
 
-/* ---------- Buttons ---------- */
+/*  Buttons  */
 .btn {
   display: inline-block;
   padding: 8px 18px;
@@ -158,7 +158,7 @@ figcaption {
   color: var(--white);
 }
 
-/* ---------- Course cards (Grid) ---------- */
+/*  Course cards (Grid)  */
 .course-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -185,6 +185,7 @@ figcaption {
 .card-art {
   width: 100%;
   height: 130px;
+  object-fit: cover;               /* Week 2: cards now use <img> */
 }
 
 .course-body {
@@ -203,7 +204,24 @@ figcaption {
   margin-top: auto;
 }
 
-/* ---------- Tutorials (Flexbox cards) ---------- */
+/*  Week 2: level badge and extra headings  */
+.level {
+  align-self: flex-start;
+  margin-bottom: 10px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background-color: var(--soft);
+  border: 1px solid var(--mint);
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+.sub-heading {
+  margin-top: 28px;
+  font-size: 1.3rem;
+}
+
+/*  Tutorials (Flexbox cards)  */
 .tutorial-list {
   display: flex;
   flex-direction: row;
@@ -232,7 +250,9 @@ figcaption {
   font-weight: bold;
 }
 
-/* ---------- Multimedia ---------- */
+
+
+/*  Multimedia  */
 video, audio {
   width: 100%;
   margin-top: 10px;
@@ -242,7 +262,7 @@ video {
   border-radius: 12px;
 }
 
-/* ---------- Resources ---------- */
+/*  Resources  */
 .resource-list {
   list-style: none;
   margin: 0;
@@ -267,7 +287,8 @@ video {
   color: var(--white);
 }
 
-/* ---------- Sidebar (Quick Info) ---------- */
+
+/*  Sidebar (Quick Info)  */
 aside {
   order: -1;                      /* sidebar on the left */
   position: sticky;
@@ -346,7 +367,7 @@ aside h2 {
   color: var(--white);
 }
 
-/* ---------- Footer (Grid) ---------- */
+/*  Footer (Grid)  */
 footer {
   background-color: var(--ink);
   color: var(--soft);
@@ -376,7 +397,7 @@ footer h3 {
   font-size: 0.9rem;
 }
 
-/* ---------- Large screens: sidebar far left, content centred ---------- */
+/*  Large screens: sidebar far left, content centred  */
 @media (min-width: 1400px) {
   .page {
     max-width: none;
@@ -397,7 +418,7 @@ footer h3 {
   }
 }
 
-/* ---------- Tablet (max 900px) ---------- */
+/*  Tablet (max 900px)  */
 @media (max-width: 900px) {
   .page {
     grid-template-columns: 1fr;   /* one column: sidebar moves below content */
@@ -427,8 +448,8 @@ footer h3 {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .course-card:last-child {
-    grid-column: 1 / -1;          /* last card fills the row */
+  .course-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;          /* a lonely last card fills the row */
   }
 
   .footer-grid {
@@ -444,7 +465,7 @@ footer h3 {
   }
 }
 
-/* ---------- Mobile (max 600px) ---------- */
+/*  Mobile (max 600px)  */
 @media (max-width: 600px) {
   .site-header {
     flex-direction: column;
