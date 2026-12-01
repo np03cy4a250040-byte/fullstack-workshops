@@ -1,6 +1,5 @@
 <?php
   require_once 'functions.php';
-  require_once 'functions.php';
 
     $featuredCourses = [
     [
@@ -8,28 +7,28 @@
       "description" => "Learn how to build web pages.",
       "image"       => "images/html.svg",
       "alt"         => "Angle brackets and a slash representing HTML code",
-      "category"    => ["Level" => "Beginner", "Length" => "4 weeks"]
+      "category"    => ["Level" => "Beginner", "Length" => 4]
     ],
     [
       "title"       => "Introduction to CSS",
       "description" => "Add colors, fonts, and layouts.",
       "image"       => "images/css.svg",
       "alt"         => "Colourful circle, square and triangle representing CSS design",
-      "category"    => ["Level" => "Beginner", "Length" => "5 weeks"]
+      "category"    => ["Level" => "Beginner", "Length" => 5 ]
     ],
     [
-      "title"       => "Beginner JavaScript", 
+      "title"       => "Beginner JavaScript",
       "description" => "Make your pages interactive.",
       "image"       => "images/js.svg",
       "alt"         => "Curly braces around a dot representing JavaScript",
-      "category"    => ["Level" => "Beginner", "Length" => "6 weeks"]
+      "category"    => ["Level" => "Beginner", "Length" => 6]
     ],
     [
       "title"       => "PHP for the Web",
       "description" => "Build dynamic pages with arrays and functions.",
       "image"       => "images/php.svg",
       "alt"         => "A blue oval with the letters PHP",
-      "category"    => ["Level" => "Intermediate", "Length" => "8 weeks"]
+      "category"    => ["Level" => "Intermediate", "Length" => 8]
     ]
   ];
 
