@@ -1,6 +1,9 @@
 <?php
 // Shared top of every page. Set $pageTitle before including this file.
+// Week 5: the menu needs to know who is logged in, so load the session rules once.
+require_once __DIR__ . '/session_config.php';
 $pageTitle = $pageTitle ?? 'ZeNX-Learning';
+$loggedIn = isset($_SESSION['user_id']);
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -26,6 +29,12 @@ $pageTitle = $pageTitle ?? 'ZeNX-Learning';
         <li><a href="index.php#media">Media</a></li>
         <li><a href="index.php#resources">Resources</a></li>
         <li><a href="index.php#contact">Contact</a></li>
+        <?php if ($loggedIn): ?>
+        <li><a href="logout.php">Logout (<?= htmlspecialchars($_SESSION['username']) ?>)</a></li>
+        <?php else: ?>
+        <li><a href="login.php">Login</a></li>
+        <li><a href="register.php">Register</a></li>
+        <?php endif; ?>
       </ul>
     </nav>
   </header>

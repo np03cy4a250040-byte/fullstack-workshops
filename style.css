@@ -550,6 +550,7 @@ form label {
 
 form input[type="text"],
 form input[type="number"],
+form input[type="password"],
 form select {
   width: 100%;
   padding: 10px 12px;
@@ -667,4 +668,11 @@ form button.danger-btn {
 
 form input[type="file"] {
   margin-top: 6px;
+}
+
+
+/*  Week 5: login and register  */
+.form-page form input[type="text"],
+.form-page form input[type="password"] {
+  margin-bottom: 12px;
 }
